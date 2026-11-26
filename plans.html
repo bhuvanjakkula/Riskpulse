@@ -1,5 +1,90 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RiskPulse — Choose your plan</title><link rel="stylesheet" href="/landing.css"><script src="/plans.js" defer></script></head><body><header class="header wrap"><a class="brand" href="/">RiskPulse</a><nav><a href="/app">Open dashboard ↗</a></nav></header><main><section class="pricing wrap" id="pricing"><div class="pricing-heading"><div><div class="eyebrow">PLANS & PRICING</div><h2>Your perspective.<br>Your scale.</h2></div><p>From independent research to organizational needs.<br>All prices in US dollars.</p></div><div class="price-grid">
-<article class="price-card"><div class="plan-number">01 / INDEPENDENT</div><h3>Professional</h3><p class="plan-description">For professionals evaluating portfolio exposure and testing trading scenarios.</p><div class="price">$199 <span>/ user / month</span></div><button class="button plan-button" data-plan="professional" data-stripe="https://buy.stripe.com/test_5kQ7sD55k7pX9L9dEG2oE0b">Choose Professional <span>↗</span></button><ul><li>Portfolio exposure analysis</li><li>Market and sector scenarios</li><li>Calculated risk summaries</li></ul><p class="plan-foot">One named user. $199 USD / month.</p></article>
-<article class="price-card featured"><div class="plan-number">02 / SMALL TEAMS <span class="tag">BUSINESS</span></div><h3>Business</h3><p class="plan-description">For small teams. Includes up to 3 users.</p><div class="price">$499 <span>/ month</span></div><button class="button plan-button" data-plan="business" data-stripe="https://buy.stripe.com/test_8x27sDgO25hP8H57gi2oE0a">Choose Business <span>↗</span></button><ul><li>Up to 3 users in the agreed package</li><li>Team capabilities defined by agreement</li><li>Support defined in your package</li></ul><p class="plan-foot">Team capabilities and support are defined in the agreed package. $499 USD / month.</p></article>
-<article class="price-card"><div class="plan-number">03 / ORGANIZATIONS</div><h3>Enterprise</h3><p class="plan-description">For organizations requiring tailored deployment, integrations, and support.</p><div class="price enterprise-price"><small>Starting at</small>$3,000 <span>/ month</span></div><button class="button plan-button" data-plan="enterprise" data-stripe="https://buy.stripe.com/test_28E5kv0P44dL8H5eIK2oE0c">Register enterprise interest <span>↗</span></button><ul><li>Tailored deployment requirements</li><li>Integration scope by agreement</li><li>Defined support commitments</li></ul><p class="plan-foot">Annual agreement. Scope and implementation priced by requirements. $3,000 USD / month.</p></article>
-</div><div class="pricing-notes"><p>Third-party market-data subscriptions and custom implementation are separate.</p><p>Pay with Stripe securely to activate your subscription.</p></div></section><p class="wrap" id="planStatus" role="status"></p><section class="closing wrap" aria-labelledby="supportTitle"><div class="eyebrow">CUSTOMER SUPPORT</div><h2 id="supportTitle">Questions? We can help.</h2><p>For customer enquiries, subscription questions, and support, email us.</p><a class="button" href="mailto:bjtmusic12@gmail.com">bjtmusic12@gmail.com <span>↗</span></a></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RiskPulse — Choose your plan</title>
+  <link rel="stylesheet" href="/landing.css">
+  <script src="/plans.js" defer></script>
+</head>
+<body>
+  <header class="header wrap">
+    <a class="brand" href="/"><span class="brand-mark">⌁</span>RiskPulse</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="mailto:contact@apolloaiglobalcompany.com">Support</a>
+      <a href="/?auth=signin" id="headerSignInLink">Sign in</a>
+      <a href="/app" id="headerDashboardLink" class="button small" hidden>Open dashboard <span>↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <div id="paywallNotice" class="wrap" style="padding-top:24px" hidden></div>
+    <section class="pricing wrap" id="pricing">
+      <div class="pricing-heading">
+        <div>
+          <div class="eyebrow">PLANS &amp; PRICING</div>
+          <h2>Your perspective.<br>Your scale.</h2>
+        </div>
+        <p>From independent research to enterprise risk intelligence.<br>All prices in US dollars. Active subscription required for dashboard access.</p>
+      </div>
+      <div class="price-grid">
+        <article class="price-card">
+          <div class="plan-number">01 / INDEPENDENT <span class="tag">STARTER</span></div>
+          <h3>Starter</h3>
+          <p class="plan-description">For independent analysts and professionals evaluating portfolio exposure, VaR/CVaR, and market scenarios.</p>
+          <div class="price">$199 <span>/ month USD</span></div>
+          <button class="button plan-button" data-plan="starter" data-price="$199 USD / month" data-stripe="https://buy.stripe.com/14AdR1apE5hP5uT7gi2oE0U">Subscribe to Starter <span>↗</span></button>
+          <ul>
+            <li>Portfolio exposure &amp; concentration analytics</li>
+            <li>Monte Carlo VaR / CVaR &amp; Historical Crisis Replay</li>
+            <li>Paper trading workspace &amp; risk alerts</li>
+          </ul>
+          <p class="plan-foot">Independent starter plan · $199 USD / month.</p>
+        </article>
+        <article class="price-card featured">
+          <div class="plan-number">02 / SMALL TEAMS <span class="tag">BUSINESS</span></div>
+          <h3>Business</h3>
+          <p class="plan-description">For small teams needing shared portfolio stress testing, liquidity impact modeling, and governance exports.</p>
+          <div class="price">$499 <span>/ month USD</span></div>
+          <button class="button plan-button" data-plan="business" data-price="$499 USD / month" data-stripe="https://buy.stripe.com/28E6ozapEbGdg9xeIK2oE0T">Subscribe to Business <span>↗</span></button>
+          <ul>
+            <li>Small teams package (up to 3 users)</li>
+            <li>Full Quant Lab, Hedge Optimizer &amp; Systemic Controls</li>
+            <li>Decision evidence JSON exports &amp; priority support</li>
+          </ul>
+          <p class="plan-foot">Small teams business plan · $499 USD / month.</p>
+        </article>
+        <article class="price-card">
+          <div class="plan-number">03 / ORGANIZATIONS <span class="tag">ENTERPRISE</span></div>
+          <h3>Enterprise</h3>
+          <p class="plan-description">For organizations requiring institutional risk governance, licensed market-data adapters, and dedicated support.</p>
+          <div class="price enterprise-price"><small>Institutional</small>$3,000 <span>/ month USD</span></div>
+          <button class="button plan-button" data-plan="enterprise" data-price="$3,000 USD / month" data-stripe="https://buy.stripe.com/5kQ8wHeFUcKh5uTasu2oE0S">Subscribe to Enterprise <span>↗</span></button>
+          <ul>
+            <li>Unlimited organizational seats &amp; custom risk limits</li>
+            <li>Bloomberg BLPAPI &amp; LSEG Workspace adapter scope</li>
+            <li>Dedicated institutional onboarding &amp; SLA support</li>
+          </ul>
+          <p class="plan-foot">Enterprise plan · $3,000 USD / month.</p>
+        </article>
+      </div>
+      <div class="pricing-notes">
+        <p>Third-party market-data subscriptions and custom implementation are separate.</p>
+        <p>Payments are processed securely via Stripe. Dashboard access unlocks only after an active paid subscription is confirmed.</p>
+      </div>
+    </section>
+    <div class="wrap" id="planStatus" role="status" style="margin-bottom:24px"></div>
+    <section class="closing wrap" aria-labelledby="supportTitle">
+      <div class="eyebrow">CUSTOMER SUPPORT</div>
+      <h2 id="supportTitle">Questions? We can help.</h2>
+      <p>For customer enquiries, billing verification, subscription activation, and technical support, email us anytime.</p>
+      <a class="button" href="mailto:contact@apolloaiglobalcompany.com">contact@apolloaiglobalcompany.com <span>↗</span></a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="/">RiskPulse</a>
+    <p>Portfolio intelligence · Customer Support: <a href="mailto:contact@apolloaiglobalcompany.com" style="color:var(--accent)">contact@apolloaiglobalcompany.com</a></p>
+    <span>Research and simulation · No real-money execution</span>
+  </footer>
+</body>
+</html>
