@@ -219,6 +219,7 @@ authForm?.addEventListener('submit', async (event) => {
     const localAccounts = getLocalAccounts();
 
     let serverUser = null;
+    let usedFallback = false;
     try {
       const response = await fetch('/api/auth/' + mode, {
         method: 'POST',
@@ -226,13 +227,19 @@ authForm?.addEventListener('submit', async (event) => {
         body: JSON.stringify({ ...data, email })
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) {
+      if (response.ok) {
+        serverUser = result.user || null;
+      } else if (response.status === 404 || response.status >= 500 || !result.error) {
+        usedFallback = true;
+      } else {
         errorEl.textContent = result.error || 'Authentication failed. Please check your credentials.';
         return;
       }
-      serverUser = result.user || null;
     } catch {
-      // Offline / static fallback: verify locally
+      usedFallback = true;
+    }
+
+    if (usedFallback) {
       if (mode === 'signup') {
         if (localAccounts[email]) {
           errorEl.textContent = 'An account with this email already exists. Please sign in or use Forgot password.';
@@ -317,19 +324,22 @@ forgotForm?.addEventListener('submit', async (event) => {
         body: JSON.stringify({ email })
       });
       const result = await resp.json().catch(() => ({}));
-      if (!resp.ok) {
-        errEl.textContent = result.error || 'Could not generate reset link.';
+      if (resp.ok && result.resetUrl) {
+        resetUrl = result.resetUrl;
+        message = result.message || `Password reset link ready for ${email}.`;
+      } else if (resp.status >= 400 && resp.status < 500 && resp.status !== 404 && result.error) {
+        errEl.textContent = result.error;
         return;
       }
-      resetUrl = result.resetUrl;
-      message = result.message || `Password reset link ready for ${email}.`;
-    } catch {
+    } catch {}
+
+    if (!resetUrl) {
       const localToken = 'local_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
       const tokens = getLocalResetTokens();
       tokens[localToken] = { email, exp: Date.now() + 30 * 60 * 1000 };
       saveLocalResetTokens(tokens);
       resetUrl = `${location.origin}/?reset_token=${encodeURIComponent(localToken)}&email=${encodeURIComponent(email)}`;
-      message = `Password reset link generated for ${email} (valid for 30 minutes).`;
+      message = `Password reset link generated for ${email}. Click below to set your new password (valid for 30 minutes).`;
     }
 
     // Also mirror token locally so reset always works smoothly even across cold serverless invocations
@@ -396,8 +406,8 @@ resetForm?.addEventListener('submit', async (event) => {
       const result = await resp.json().catch(() => ({}));
       if (resp.ok) {
         apiOk = true;
-      } else if (!activeResetToken?.startsWith('local_')) {
-        errEl.textContent = result.error || 'Reset link invalid or expired. Please request a new link.';
+      } else if (resp.status !== 404 && resp.status < 500 && !activeResetToken?.startsWith('local_') && result.error) {
+        errEl.textContent = result.error;
         return;
       }
     } catch {}

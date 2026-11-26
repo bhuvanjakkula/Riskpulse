@@ -1,23 +1,18 @@
 {
-  "version": 2,
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "routes": [
+  "rewrites": [
     {
-      "src": "/api/(.*)",
-      "dest": "/api/index.js"
+      "source": "/api/:path*",
+      "destination": "/api/index.js"
     },
     {
-      "src": "/plans",
-      "dest": "/plans.html"
+      "source": "/plans",
+      "destination": "/plans.html"
     },
     {
-      "src": "/app",
-      "dest": "/app.html"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/$1"
+      "source": "/app",
+      "destination": "/app.html"
     }
   ]
 }
