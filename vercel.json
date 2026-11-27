@@ -1,10 +1,15 @@
 {
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "dist/{venues,public}.json"
+    }
+  },
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "/api/index.js"
+      "destination": "/api?__path=:path*"
     },
     {
       "source": "/plans",

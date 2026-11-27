@@ -78,6 +78,17 @@ function parseCookies(req) {
 }
 
 async function readJsonBody(req) {
+  if (req.body !== undefined && req.body !== null) {
+    if (typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
+      return { raw: JSON.stringify(req.body), json: req.body };
+    }
+    const raw = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : String(req.body);
+    try {
+      return { raw, json: JSON.parse(raw || '{}') };
+    } catch {
+      return { raw, json: {} };
+    }
+  }
   const buffers = [];
   for await (const chunk of req) buffers.push(chunk);
   const raw = Buffer.concat(buffers).toString('utf8');
@@ -149,7 +160,11 @@ export default async function handler(req, res) {
     const host = req.headers.host || 'riskpulse-sigma.vercel.app';
     const proto = req.headers['x-forwarded-proto'] || (host.includes('localhost') ? 'http' : 'https');
     const url = new URL(req.url, `${proto}://${host}`);
-    const pathname = url.pathname;
+    let pathname = url.pathname;
+    if ((pathname === '/api' || pathname === '/api/index') && url.searchParams.has('__path')) {
+      const subPath = String(url.searchParams.get('__path') || '').replace(/^\/+/, '');
+      pathname = subPath ? `/api/${subPath}` : '/api';
+    }
 
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -159,6 +174,10 @@ export default async function handler(req, res) {
       res.statusCode = 200;
       res.end();
       return;
+    }
+
+    if (pathname === '/api' || pathname === '/api/index') {
+      return sendJson(res, 200, { ok: true, service: 'riskpulse-api' });
     }
 
     if (pathname === '/api/venues') {
